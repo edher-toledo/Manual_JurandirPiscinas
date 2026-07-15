@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual do Usuário — JurandirPiscinas</title>
+<style>
+/* ============================================================
+   JurandirPiscinas — Manual do Usuário
+   Identidade aquática: teal de marca + azuis de profundidade.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --paper:        #f4f9fb;
+  --surface:      #ffffff;
+  --surface-2:    #eef6f8;
+  --ink:          #0d2430;
+  --ink-2:        #3f5b66;
+  --muted:        #6b8592;
+  --line:         #dce9ee;
+  --line-strong:  #c3dbe2;
+  --brand:        #158a8f;
+  --brand-strong: #0e6d72;
+  --brand-soft:   #e2f3f3;
+  --water:        #0369a1;
+  --sun:          #b5720f;
+  --sun-soft:     #fdf3e2;
+  --good:         #15803d;
+  --good-soft:    #e9f7ee;
+  --bad:          #c62828;
+  --bad-soft:     #fdeded;
+
+  --font-head: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --measure: 68ch;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(13,36,48,.04), 0 8px 24px -12px rgba(13,36,48,.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:        #071319;
+    --surface:      #0e222b;
+    --surface-2:    #122c37;
+    --ink:          #e9f4f6;
+    --ink-2:        #aec6cf;
+    --muted:        #7c99a3;
+    --line:         #1b3540;
+    --line-strong:  #26495699;
+    --brand:        #45c3c8;
+    --brand-strong: #6fd6da;
+    --brand-soft:   #10353a;
+    --water:        #52b6e6;
+    --sun:          #e2a94a;
+    --sun-soft:     #2a2113;
+    --good:         #4ade80;
+    --good-soft:    #102c1c;
+    --bad:          #f77;
+    --bad-soft:     #2c1414;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="light"] {
+  --paper:#f4f9fb; --surface:#fff; --surface-2:#eef6f8; --ink:#0d2430; --ink-2:#3f5b66;
+  --muted:#6b8592; --line:#dce9ee; --line-strong:#c3dbe2; --brand:#158a8f; --brand-strong:#0e6d72;
+  --brand-soft:#e2f3f3; --water:#0369a1; --sun:#b5720f; --sun-soft:#fdf3e2; --good:#15803d;
+  --good-soft:#e9f7ee; --bad:#c62828; --bad-soft:#fdeded;
+  --shadow:0 1px 2px rgba(13,36,48,.04), 0 8px 24px -12px rgba(13,36,48,.18);
+}
+:root[data-theme="dark"] {
+  --paper:#071319; --surface:#0e222b; --surface-2:#122c37; --ink:#e9f4f6; --ink-2:#aec6cf;
+  --muted:#7c99a3; --line:#1b3540; --line-strong:#264956; --brand:#45c3c8; --brand-strong:#6fd6da;
+  --brand-soft:#10353a; --water:#52b6e6; --sun:#e2a94a; --sun-soft:#2a2113; --good:#4ade80;
+  --good-soft:#102c1c; --bad:#ff7777; --bad-soft:#2c1414;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *{ animation:none !important; transition:none !important; } }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* reading progress */
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--brand), var(--water));
+  z-index: 100; transition: width .1s linear;
+}
+
+/* ---------- layout shell ---------- */
+.shell { display: grid; grid-template-columns: 288px minmax(0,1fr); gap: 0; }
+@media (max-width: 940px) { .shell { grid-template-columns: 1fr; } }
+
+/* ---------- sidebar TOC ---------- */
+.toc {
+  position: sticky; top: 0; align-self: start; height: 100vh;
+  overflow-y: auto; padding: 28px 22px 60px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+.toc-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 6px; }
+.toc-mark {
+  width: 34px; height: 34px; border-radius: 9px; flex: none;
+  background: linear-gradient(150deg, var(--brand), var(--brand-strong));
+  display: grid; place-items: center; color: #fff;
+  box-shadow: 0 4px 12px -4px var(--brand);
+}
+.toc-mark svg { width: 20px; height: 20px; }
+.toc-brand b { font-family: var(--font-head); font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
+.toc-brand span { display:block; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing:.02em; }
+.toc-sub { font-size: 11.5px; color: var(--muted); margin: 0 0 20px; padding-bottom:18px; border-bottom: 1px solid var(--line); }
+
+.toc nav { display: flex; flex-direction: column; gap: 1px; }
+.toc .grp { font-family: var(--font-head); font-size: 10.5px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; padding-left: 10px; }
+.toc a {
+  display: flex; gap: 10px; align-items: baseline;
+  text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 500;
+  padding: 6px 10px; border-radius: 8px; line-height: 1.35;
+  border-left: 2px solid transparent;
+}
+.toc a .n { font-family: var(--font-head); font-size: 11px; font-weight: 700; color: var(--muted); min-width: 20px; }
+.toc a:hover { background: var(--surface-2); color: var(--ink); }
+.toc a.active { background: var(--brand-soft); color: var(--brand-strong); font-weight: 700; border-left-color: var(--brand); }
+.toc a.active .n { color: var(--brand); }
+
+/* mobile toc toggle */
+.topbar { display: none; }
+@media (max-width: 940px) {
+  .toc { position: fixed; z-index: 60; inset: 0 auto 0 0; width: min(320px, 86vw);
+    transform: translateX(-102%); transition: transform .28s cubic-bezier(.32,.72,0,1); box-shadow: var(--shadow); }
+  .toc.open { transform: none; }
+  .topbar { display: flex; position: sticky; top: 0; z-index: 40; align-items: center; gap: 12px;
+    padding: 11px 16px; background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar button { font: inherit; font-size: 14px; font-weight: 600; display:flex; align-items:center; gap:8px;
+    background: none; border: 1px solid var(--line-strong); color: var(--ink); padding: 8px 12px; border-radius: 9px; cursor: pointer; }
+  .topbar b { font-family: var(--font-head); font-size: 14px; }
+  #scrim { position: fixed; inset: 0; background: rgba(2,12,18,.5); z-index: 55; opacity:0; pointer-events:none; transition:opacity .25s; }
+  #scrim.on { opacity: 1; pointer-events: auto; }
+}
+
+/* ---------- main content ---------- */
+main { min-width: 0; }
+.wrap { max-width: 940px; margin: 0 auto; padding: 0 40px 120px; }
+@media (max-width: 620px) { .wrap { padding: 0 20px 90px; } }
+
+/* hero */
+.hero {
+  position: relative; overflow: hidden;
+  margin: 0 0 20px; padding: 74px 40px 62px;
+  border-radius: 0 0 26px 26px;
+  background:
+    radial-gradient(120% 90% at 82% -10%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 60%),
+    linear-gradient(158deg, var(--brand-strong), #0b3a54 78%);
+  color: #eaf7f8;
+}
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+.hero .inner { position: relative; max-width: 720px; }
+.hero .eyebrow { font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: #8fe3e6; margin-bottom: 16px; }
+.hero h1 { font-family: var(--font-head); font-weight: 800; letter-spacing: -.025em; line-height: 1.05;
+  font-size: clamp(2.1rem, 6vw, 3.4rem); margin: 0 0 16px; text-wrap: balance; }
+.hero p { font-size: clamp(1rem, 2.4vw, 1.18rem); color: #cbe9ec; max-width: 56ch; margin: 0 0 26px; }
+.hero .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero .tags span { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); color: #dff4f5; }
+
+/* section */
+section { padding-top: 40px; scroll-margin-top: 24px; }
+section > .eyebrow { display: flex; align-items: center; gap: 10px; font-family: var(--font-head);
+  font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: 8px; }
+section > .eyebrow .num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
+  background: var(--brand-soft); color: var(--brand-strong); font-size: 12px; }
+h2 { font-family: var(--font-head); font-weight: 800; letter-spacing: -.02em; line-height: 1.15;
+  font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 12px; text-wrap: balance; color: var(--ink); }
+h3 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.01em; font-size: 1.16rem;
+  margin: 30px 0 8px; color: var(--ink); }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1rem; margin: 20px 0 6px; color: var(--ink); }
+p, li { max-width: var(--measure); }
+p { margin: 0 0 14px; color: var(--ink-2); }
+a { color: var(--water); text-underline-offset: 2px; }
+strong { color: var(--ink); font-weight: 700; }
+.lead { font-size: 1.12rem; color: var(--ink-2); }
+
+hr.div { border: none; border-top: 1px solid var(--line); margin: 46px 0 0; }
+
+/* UI element name pill (what the user clicks on-screen) */
+.ui { display: inline-block; font-family: var(--font-head); font-weight: 600; font-size: .86em;
+  background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink);
+  padding: .05em .5em; border-radius: 6px; white-space: nowrap; }
+.path { font-family: var(--font-head); font-size: .9em; font-weight: 600; color: var(--ink); }
+.path b { color: var(--brand-strong); }
+
+/* steps */
+ol.steps { list-style: none; counter-reset: st; margin: 16px 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+ol.steps > li { counter-increment: st; position: relative; padding: 0 0 20px 46px; }
+ol.steps > li::before { content: counter(st); position: absolute; left: 0; top: -2px;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 13px; color: #fff;
+  background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+ol.steps > li::after { content: ''; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: var(--line); }
+ol.steps > li:last-child { padding-bottom: 0; }
+ol.steps > li:last-child::after { display: none; }
+ol.steps > li p { margin: 3px 0 0; }
+ol.steps > li b:first-child { color: var(--ink); }
+
+/* callouts */
+.note { border-radius: var(--radius); padding: 15px 18px 15px 46px; margin: 18px 0; position: relative;
+  font-size: .96rem; border: 1px solid var(--line-strong); background: var(--surface); }
+.note::before { position: absolute; left: 15px; top: 15px; font-size: 17px; line-height: 1; }
+.note p { margin: 0; color: var(--ink-2); }
+.note p + p { margin-top: 8px; }
+.note b { color: var(--ink); }
+.note.tip    { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); background: var(--brand-soft); }
+.note.tip::before    { content: '💡'; }
+.note.warn   { border-color: color-mix(in srgb, var(--sun) 45%, var(--line)); background: var(--sun-soft); }
+.note.warn::before   { content: '⚠️'; }
+.note.danger { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); background: var(--bad-soft); }
+.note.danger::before { content: '🛑'; }
+.note.info   { border-color: color-mix(in srgb, var(--water) 40%, var(--line)); background: color-mix(in srgb, var(--water) 8%, var(--surface)); }
+.note.info::before   { content: 'ℹ️'; }
+
+/* cards grid */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px,1fr)); gap: 14px; margin: 18px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.card h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.card p { font-size: .9rem; margin: 0; }
+.card .ic { width: 20px; height: 20px; color: var(--brand); flex:none; }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 460px; }
+th, td { text-align: left; padding: 11px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--surface-2); font-family: var(--font-head); font-weight: 700; font-size: .82rem;
+  letter-spacing: .02em; color: var(--ink); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--surface-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; font-size: .82rem; color: var(--muted); padding: 8px 4px 0; text-align: left; }
+
+/* perfil badges */
+.perm { display:inline-flex; align-items:center; gap:5px; font-family: var(--font-head); font-weight: 700;
+  font-size: 11px; letter-spacing:.02em; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.perm.admin { background: var(--brand-soft); color: var(--brand-strong); }
+.perm.proj  { background: color-mix(in srgb, var(--water) 14%, var(--surface)); color: var(--water); }
+.perm.vend  { background: var(--sun-soft); color: var(--sun); }
+.perm.tec   { background: var(--good-soft); color: var(--good); }
+.perm.todos { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line-strong); }
+.yes { color: var(--good); font-weight: 700; }
+.no  { color: var(--muted); }
+.view{ color: var(--water); font-weight:600; font-size:.86em; }
+
+.access { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 14px; font-size: .88rem; }
+.access .lbl { font-family: var(--font-head); font-weight: 700; font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+
+/* mini diagram / flow */
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+.flow .st { font-family: var(--font-head); font-weight: 600; font-size: .82rem; padding: 7px 13px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); }
+.flow .ar { color: var(--brand); font-weight: 700; }
+
+.kbd { font-family: var(--font-head); font-size: .8em; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--line-strong); box-shadow: 0 1px 0 var(--line-strong); }
+
+ul.clean { list-style: none; padding: 0; margin: 14px 0; }
+ul.clean li { position: relative; padding-left: 24px; margin-bottom: 9px; color: var(--ink-2); }
+ul.clean li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--brand); }
+ul.plain { padding-left: 20px; }
+ul.plain li { margin-bottom: 8px; color: var(--ink-2); }
+
+.footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 28px 0 0; color: var(--muted); font-size: .86rem; }
+
+/* print */
+@media print {
+  #progress, .toc, .topbar, #scrim, .hero canvas { display: none !important; }
+  .shell { display: block; }
+  .wrap { max-width: none; padding: 0; }
+  body { font-size: 11pt; color: #000; background: #fff; }
+  .hero { color: #073; background: none; border: none; padding: 0 0 12pt; border-bottom: 2px solid #158a8f; }
+  .hero h1 { color: #0b3a54; } .hero p, .hero .eyebrow { color: #333; }
+  .hero .tags span { color: #333; border-color:#999; background:none; }
+  section { page-break-inside: avoid; padding-top: 20pt; }
+  h2 { page-break-after: avoid; }
+  .card, .note, .tbl-wrap { page-break-inside: avoid; }
+  a { color: #06c; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="topbar">
+  <button id="menuBtn" aria-label="Abrir índice">☰ Índice</button>
+  <b>Manual — JurandirPiscinas</b>
+</div>
+<div id="scrim"></div>
+
+<div class="shell">
+  <!-- ===================== TOC ===================== -->
+  <aside class="toc" id="toc">
+    <div class="toc-brand">
+      <div class="toc-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M2 15c2 0 2 1.6 4 1.6S10 15 12 15s2 1.6 4 1.6S18 15 20 15"/>
+          <path d="M2 19c2 0 2 1.6 4 1.6S10 19 12 19s2 1.6 4 1.6S18 19 20 19"/>
+          <path d="M6 12V6a2 2 0 0 1 4 0M14 12V6a2 2 0 0 1 4 0"/>
+        </svg>
+      </div>
+      <div>
+        <b>JurandirPiscinas</b>
+        <span>Manual do Usuário</span>
+      </div>
+    </div>
+    <p class="toc-sub">Guia completo de operação · v1 · 2026</p>
+    <nav id="tocnav">
+      <div class="grp">Começando</div>
+      <a href="#intro"><span class="n">—</span> Sobre este manual</a>
+      <a href="#primeiros-passos"><span class="n">01</span> Primeiros passos</a>
+      <a href="#dashboard"><span class="n">02</span> Painel inicial</a>
+
+      <div class="grp">O fluxo de um projeto</div>
+      <a href="#clientes"><span class="n">03</span> Clientes</a>
+      <a href="#projetos"><span class="n">04</span> Projetos</a>
+      <a href="#configurador"><span class="n">05</span> Configurador da piscina</a>
+      <a href="#vista-2d"><span class="n">06</span> Vista 2D (planta)</a>
+      <a href="#vista-3d"><span class="n">07</span> Vista 3D (imersiva)</a>
+      <a href="#orcamento"><span class="n">08</span> Orçamento</a>
+      <a href="#compartilhar"><span class="n">09</span> Compartilhar com o cliente</a>
+
+      <div class="grp">Ferramentas de apoio</div>
+      <a href="#materiais"><span class="n">10</span> Materiais</a>
+      <a href="#calculadoras"><span class="n">11</span> Calculadoras</a>
+
+      <div class="grp">Da obra à manutenção</div>
+      <a href="#obras"><span class="n">12</span> Obras</a>
+      <a href="#ordens"><span class="n">13</span> Ordens de Serviço</a>
+      <a href="#contratos"><span class="n">14</span> Contratos</a>
+      <a href="#estoque"><span class="n">15</span> Estoque</a>
+      <a href="#alertas"><span class="n">16</span> Alertas</a>
+
+      <div class="grp">Administração</div>
+      <a href="#usuarios"><span class="n">17</span> Usuários</a>
+      <a href="#config"><span class="n">18</span> Config. &amp; Calc.</a>
+      <a href="#auditoria"><span class="n">19</span> Auditoria</a>
+
+      <div class="grp">Referência</div>
+      <a href="#ajuda"><span class="n">20</span> Ajuda &amp; tours</a>
+      <a href="#permissoes"><span class="n">21</span> Quem pode o quê</a>
+      <a href="#glossario"><span class="n">22</span> Glossário</a>
+      <a href="#problemas"><span class="n">23</span> Se algo der errado</a>
+    </nav>
+  </aside>
+
+  <!-- ===================== CONTENT ===================== -->
+  <main>
+    <header class="hero">
+      <canvas id="waves" aria-hidden="true"></canvas>
+      <div class="inner">
+        <div class="eyebrow">Manual do Usuário · Edição 2026</div>
+        <h1>Do primeiro contato do cliente à piscina entregue e mantida.</h1>
+        <p>Este guia mostra, passo a passo e em linguagem simples, como usar todas as funções do sistema JurandirPiscinas — mesmo que você nunca tenha usado um sistema de gestão antes.</p>
+        <div class="tags">
+          <span>Projetos &amp; orçamentos</span>
+          <span>Piscina em 2D e 3D</span>
+          <span>Obras &amp; manutenção</span>
+          <span>Estoque &amp; alertas</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- ===== INTRO ===== -->
+      <section id="intro">
+        <div class="eyebrow"><span class="num">★</span> Sobre este manual</div>
+        <h2>O que é o sistema e para quem serve</h2>
+        <p class="lead">O JurandirPiscinas é o sistema onde toda a operação da empresa acontece: cadastrar clientes, projetar piscinas, gerar orçamentos, apresentar o projeto em 3D, acompanhar a obra e cuidar da manutenção depois de pronta.</p>
+        <p>Tudo funciona pelo navegador (Chrome, Edge, Safari) no computador, no tablet ou no celular — não é preciso instalar nada. Você entra com um <strong>apelido</strong> e uma <strong>senha</strong>, e o que aparece na tela depende do seu <strong>perfil</strong> (o seu tipo de acesso).</p>
+
+        <h3>Como ler este guia</h3>
+        <p>Ele segue a ordem natural do trabalho: começa no login, passa pelo caminho completo de um projeto (do cliente até a apresentação em 3D e o orçamento) e depois cobre a obra, a manutenção e a administração. Você pode ler de ponta a ponta para aprender, ou usar o <strong>índice à esquerda</strong> para saltar direto ao assunto que precisa.</p>
+
+        <div class="cards">
+          <div class="card"><h4><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Convenções</h4><p>Nomes de botões e menus aparecem assim: <span class="ui">Novo Projeto</span>. Caminhos de tela aparecem assim: <span class="path">Menu <b>›</b> Projetos</span>.</p></div>
+          <div class="card"><h4><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21.4 8 14 2 9.4h7.6z"/></svg> Caixas de destaque</h4><p><strong>💡 Dica</strong> ajuda a ir mais rápido. <strong>⚠️ Atenção</strong> evita erros. <strong>🛑 Cuidado</strong> marca ações que não têm volta.</p></div>
+          <div class="card"><h4><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Perfis</h4><p>Alguns recursos só aparecem para certos perfis. Cada seção indica quem tem acesso logo abaixo do título.</p></div>
+        </div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 01 PRIMEIROS PASSOS ===== -->
+      <section id="primeiros-passos">
+        <div class="eyebrow"><span class="num">01</span> Começando</div>
+        <h2>Primeiros passos: entrar e se localizar</h2>
+        <div class="access"><span class="lbl">Acesso</span> <span class="perm todos">Todos</span></div>
+
+        <h3>Entrar no sistema (login)</h3>
+        <p>Ao abrir o endereço do sistema, você vê a tela de entrada com um fundo azul em movimento, lembrando a água. Ela pede duas informações:</p>
+        <ol class="steps">
+          <li><b>Digite seu apelido.</b><p>É o nome curto de acesso que o administrador criou para você (sempre em minúsculas, ex.: <span class="ui">marco</span>). Não é o seu e-mail.</p></li>
+          <li><b>Digite sua senha.</b><p>Toque no ícone de olho 👁 para conferir se digitou certo antes de enviar.</p></li>
+          <li><b>Toque em <span class="ui">Entrar</span>.</b><p>O botão mostra uma bolinha girando enquanto verifica. Dando certo, a tela de login se dissolve e o painel principal aparece.</p></li>
+        </ol>
+
+        <div class="note warn"><p><b>Errou a senha?</b> Uma mensagem vermelha avisa e o campo de senha é limpo para você tentar de novo. Por segurança, <b>após 5 tentativas erradas seguidas</b> a conta fica bloqueada por cerca de 15 minutos. Se isso acontecer, espere alguns minutos ou peça a um administrador para redefinir sua senha.</p></div>
+
+        <p>Você permanece conectado enquanto usa o sistema; ele renova o acesso sozinho, sem pedir a senha de novo a cada hora. Ao terminar, use <span class="ui">Sair</span> no menu — isso encerra a sessão com segurança em qualquer aparelho.</p>
+
+        <h3>A tela por dentro</h3>
+        <p>Depois de entrar, a tela tem sempre a mesma estrutura:</p>
+        <ul class="clean">
+          <li><strong>Menu lateral (à esquerda, no computador):</strong> a lista de todas as áreas — Painel, Clientes, Projetos, Materiais, Obras, Ordens de Serviço, Contratos, Estoque, Alertas e, para administradores, Usuários, Config. &amp; Calc. e Auditoria.</li>
+          <li><strong>Barra inferior (no celular):</strong> os atalhos mais usados ficam numa barrinha na parte de baixo; o menu completo abre no botão <span class="ui">☰</span>.</li>
+          <li><strong>Sino de alertas 🔔:</strong> mostra uma bolinha vermelha com o número de avisos que precisam da sua atenção.</li>
+          <li><strong>Seu nome e perfil:</strong> aparecem no rodapé do menu, junto do botão de sair.</li>
+        </ul>
+        <div class="note tip"><p><b>Instale como aplicativo.</b> No celular, o navegador oferece “Adicionar à tela de início”. Aceitando, o JurandirPiscinas ganha um ícone como um app comum e abre em tela cheia.</p></div>
+
+        <h3>Os quatro perfis</h3>
+        <p>O que cada pessoa vê e pode fazer depende do perfil dado pelo administrador:</p>
+        <div class="cards">
+          <div class="card"><h4><span class="perm admin">Administrador</span></h4><p>Acesso total. Gerencia usuários, preços e vê a auditoria. É o dono da operação.</p></div>
+          <div class="card"><h4><span class="perm proj">Projetista</span></h4><p>Cria e configura projetos, gera orçamentos, cuida de obras e da timeline. Não mexe em usuários nem em preços.</p></div>
+          <div class="card"><h4><span class="perm vend">Vendedor</span></h4><p>Cadastra clientes e projetos, apresenta o 3D e o orçamento ao cliente. Consulta, sem editar o projeto técnico.</p></div>
+          <div class="card"><h4><span class="perm tec">Técnico</span></h4><p>Perfil de campo. Vê apenas as próprias Ordens de Serviço e as executa na beira da piscina, pelo celular.</p></div>
+        </div>
+        <p>A tabela completa de permissões está em <a href="#permissoes">Quem pode o quê</a>.</p>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 02 DASHBOARD ===== -->
+      <section id="dashboard">
+        <div class="eyebrow"><span class="num">02</span> Começando</div>
+        <h2>Painel inicial: a foto do negócio</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Dashboard</span> <span class="lbl">Acesso</span> <span class="perm todos">Todos</span></div>
+        <p>É a primeira tela após entrar. Ela resume, num relance, como está a operação — sem você precisar abrir cada projeto.</p>
+
+        <h3>O que você encontra</h3>
+        <ul class="clean">
+          <li><strong>Cartões de números:</strong> projetos ativos, projetos em orçamento, concluídos no mês e volume total de água (em m³). Os números “sobem” animados ao carregar e mostram uma setinha verde ↑ ou vermelha ↓ comparando com o mês anterior.</li>
+          <li><strong>Atividade recente:</strong> as últimas ações feitas no sistema (“Fulano configurou a piscina do projeto X · há 2 horas”). Ótimo para saber o que a equipe andou fazendo.</li>
+          <li><strong>Projetos por situação:</strong> um gráfico simples mostrando quantos estão em orçamento, aprovados, em obra, concluídos e cancelados.</li>
+          <li><strong>Acesso rápido:</strong> botões grandes para <span class="ui">Novo Projeto</span> e <span class="ui">Ver Biblioteca</span> de materiais.</li>
+        </ul>
+        <div class="note tip"><p>Use o painel como ponto de partida do dia: veja os alertas no sino, confira a atividade recente e entre direto no que precisa de você.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 03 CLIENTES ===== -->
+      <section id="clientes">
+        <div class="eyebrow"><span class="num">03</span> O fluxo de um projeto</div>
+        <h2>Clientes: a base de tudo</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Clientes</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span> <span class="view">· Vendedor edita; todos consultam</span></div>
+        <p>Todo projeto pertence a um cliente. Por isso, o primeiro passo de qualquer venda é ter o cliente cadastrado aqui.</p>
+
+        <h3>Encontrar um cliente</h3>
+        <p>A tela lista todos os clientes (tabela no computador, cartões no celular). Para achar alguém:</p>
+        <ul class="clean">
+          <li><strong>Busca:</strong> digite nome, e-mail ou cidade — a lista filtra sozinha, sem precisar apertar “buscar”.</li>
+          <li><strong>Filtro por estado</strong> e <strong>ordenação</strong> (por nome, data de cadastro ou número de projetos).</li>
+          <li><strong>Páginas:</strong> a lista mostra 20 por vez, com botões de avançar e voltar.</li>
+        </ul>
+
+        <h3>Cadastrar um novo cliente</h3>
+        <ol class="steps">
+          <li><b>Toque em <span class="ui">Novo Cliente</span>.</b><p>Abre uma janela (no celular, sobe de baixo como uma gaveta).</p></li>
+          <li><b>Preencha ao menos o nome.</b><p>É o único campo obrigatório. Os demais — telefone, e-mail, CPF/CNPJ, endereço — são opcionais, mas quanto mais completo, melhor.</p></li>
+          <li><b>Deixe o sistema ajudar.</b><p>Telefone e documento ganham máscara automática. Ao digitar o <strong>CEP</strong>, o endereço, a cidade e o estado se preenchem sozinhos.</p></li>
+          <li><b>Toque em <span class="ui">Salvar</span>.</b><p>A janela fecha, aparece um aviso verde de sucesso e o novo cliente surge na lista destacado por 2 segundos.</p></li>
+        </ol>
+        <div class="note warn"><p>Se o e-mail ou o CPF/CNPJ já existir em outro cliente, o sistema avisa e destaca o campo em vermelho — evitando cadastro duplicado.</p></div>
+
+        <h3>Ver, editar e a ficha do cliente</h3>
+        <p>Clicar no nome abre a <strong>ficha do cliente</strong>: dados de contato, desde quando é cliente e a lista de todos os projetos dele, cada um com um link direto. Dali você já pode iniciar um <span class="ui">Novo Projeto</span> para essa pessoa. Para editar, use o lápis ✏️; o rodapé mostra quem alterou por último e quando.</p>
+
+        <div class="note danger"><p><b>Excluir cliente.</b> Só é possível se ele <b>não tiver nenhum projeto</b> vinculado. Se tiver, o botão de excluir fica desativado (para não perder histórico). Nesse caso, o caminho é desativar/arquivar os projetos, não apagar o cliente.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 04 PROJETOS ===== -->
+      <section id="projetos">
+        <div class="eyebrow"><span class="num">04</span> O fluxo de um projeto</div>
+        <h2>Projetos: o coração da venda</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Projetos</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span></div>
+        <p>Um projeto reúne, num só lugar, o cliente, a piscina configurada, o orçamento e o andamento da obra. É por aqui que a venda ganha forma.</p>
+
+        <h3>A situação (status) de cada projeto</h3>
+        <p>Todo projeto tem uma <strong>situação</strong>, mostrada por uma etiqueta colorida. Ela conta em que ponto a venda está:</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Situação</th><th>Cor</th><th>Significa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Orçamento</strong></td><td>Âmbar</td><td>Ainda em proposta, negociando com o cliente.</td></tr>
+            <tr><td><strong>Aprovado</strong></td><td>Azul</td><td>Cliente fechou. A obra pode começar (e nasce automaticamente — ver <a href="#obras">Obras</a>).</td></tr>
+            <tr><td><strong>Em obra</strong></td><td>Verde</td><td>Construção em andamento.</td></tr>
+            <tr><td><strong>Concluído</strong></td><td>Índigo</td><td>Piscina entregue.</td></tr>
+            <tr><td><strong>Cancelado</strong></td><td>Vermelho</td><td>Venda não seguiu adiante.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Criar um projeto</h3>
+        <ol class="steps">
+          <li><b>Toque em <span class="ui">Novo Projeto</span>.</b></li>
+          <li><b>Dê um nome</b> (ex.: “Piscina Família Souza”) e <b>escolha o cliente</b>.<p>No campo de cliente, digite para filtrar a lista. Se o cliente ainda não existe, cadastre-o primeiro em <a href="#clientes">Clientes</a>.</p></li>
+          <li><b>Defina o projetista responsável e uma data prevista.</b><p>O administrador pode atribuir o projeto a qualquer projetista.</p></li>
+          <li><b>Salve.</b><p>O sistema pergunta: <span class="ui">Deseja configurar a piscina agora?</span> Toque em <span class="ui">Configurar</span> para ir direto ao configurador, ou <span class="ui">Depois</span> para voltar à lista.</p></li>
+        </ol>
+
+        <h3>A página do projeto (4 abas)</h3>
+        <p>Abrir um projeto revela quatro abas que concentram tudo:</p>
+        <div class="cards">
+          <div class="card"><h4>Visão Geral</h4><p>Dados do cliente, datas e situação, resumo da piscina (com atalhos para configurar / 2D / 3D), resumo financeiro e o link de compartilhamento.</p></div>
+          <div class="card"><h4>Piscina</h4><p>Todas as medidas e opções escolhidas, as métricas calculadas (volume, áreas, escavação…) e os materiais de cada zona.</p></div>
+          <div class="card"><h4>Orçamento</h4><p>A lista de itens com valores, subtotais e os botões para gerar de novo ou imprimir em PDF.</p></div>
+          <div class="card"><h4>Timeline</h4><p>Barra de progresso da obra e uma lista de etapas que você marca como concluídas ao longo do caminho.</p></div>
+        </div>
+        <p>No topo, o botão <span class="ui">Ações</span> reúne os atalhos: reconfigurar a piscina, abrir 2D/3D, compartilhar, gerar/regenerar orçamento.</p>
+
+        <h3>Mudar a situação</h3>
+        <p>Use o seletor de situação no cartão ou na página do projeto. O fluxo é livre — dá para avançar ou voltar. Ao marcar como <strong>Concluído</strong>, o sistema pergunta se quer registrar a data de conclusão. Ao <strong>Cancelar</strong>, pede o motivo (obrigatório).</p>
+
+        <div class="note danger"><p><b>Excluir projeto — só administrador.</b> A exclusão é <b>permanente</b> e leva junto a piscina, o orçamento e a timeline. Uma confirmação com contagem regressiva evita cliques acidentais. Na dúvida, prefira <b>Cancelar</b> o projeto a excluí-lo — assim o histórico se preserva.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 05 CONFIGURADOR ===== -->
+      <section id="configurador">
+        <div class="eyebrow"><span class="num">05</span> O fluxo de um projeto</div>
+        <h2>Configurador da piscina: desenhar em 5 etapas</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Projeto <b>›</b> Configurar</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span></div>
+        <p class="lead">Aqui a piscina ganha forma. Você preenche as características em cinco etapas e, ao lado, um desenho técnico se atualiza <strong>em tempo real</strong> a cada mudança. Nada de imaginar: você vê o que está montando.</p>
+        <div class="note info"><p>No computador, o formulário fica à esquerda e a <b>prévia</b> à direita. No celular, a prévia fica no topo e pode ser recolhida no botão <span class="ui">Ver planta</span>.</p></div>
+
+        <div class="flow">
+          <span class="st">1 · Formato</span><span class="ar">→</span>
+          <span class="st">2 · Profundidade</span><span class="ar">→</span>
+          <span class="st">3 · Acessórios</span><span class="ar">→</span>
+          <span class="st">4 · Revestimentos</span><span class="ar">→</span>
+          <span class="st">5 · Revisão</span>
+        </div>
+
+        <h3>Etapa 1 — Formato e medidas</h3>
+        <p>Escolha o formato tocando num dos cartões ilustrados. O selecionado ganha borda azul e um “check”. Os formatos disponíveis:</p>
+        <ul class="clean">
+          <li><strong>Retangular, Oval, L, T, Gota, Orgânica, Irregular</strong> e <strong>Infinita (rim-flow)</strong> — na borda infinita, o desenho já mostra a calha de transbordo no lado escolhido.</li>
+        </ul>
+        <p>Depois, informe as medidas. O sistema respeita limites realistas:</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Medida</th><th class="num">Mínimo</th><th class="num">Máximo</th><th>Observação</th></tr></thead>
+          <tbody>
+            <tr><td>Comprimento total</td><td class="num">2,00 m</td><td class="num">50,00 m</td><td>—</td></tr>
+            <tr><td>Largura total</td><td class="num">1,50 m</td><td class="num">30,00 m</td><td>—</td></tr>
+            <tr><td>Espessura da parede</td><td class="num">0,10 m</td><td class="num">0,40 m</td><td>Padrão 0,20 m.</td></tr>
+            <tr><td>Raio de curvatura</td><td class="num">0,00 m</td><td class="num">5,00 m</td><td>0 = cantos retos.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note tip"><p>Ao clicar num campo, um balão explica, com um desenho, o que aquela medida representa na piscina. Ótimo para tirar a dúvida na hora.</p></div>
+
+        <h3>Etapa 2 — Profundidade</h3>
+        <p>Defina a parte rasa e a funda. O desenho ao lado passa a mostrar o <strong>corte</strong> (a piscina vista “de lado”), com a rampa do fundo aparecendo conforme você digita.</p>
+        <ul class="clean">
+          <li><strong>Profundidade mínima</strong> (parte rasa) e <strong>máxima</strong> (parte funda). A rasa precisa ser sempre menor que a funda — se não for, o campo fica vermelho e explica.</li>
+          <li><strong>Borda livre:</strong> a distância entre a superfície da água e o topo da borda. Com ela, o sistema calcula sozinho o <strong>nível da água</strong>.</li>
+          <li><strong>Inclinação do fundo:</strong> Suave, Moderada ou Abrupta.</li>
+        </ul>
+
+        <h3>Etapa 3 — Acessórios e equipamentos</h3>
+        <p>Aqui você monta os itens da piscina. Cada escolha reflete no desenho, no 3D e no orçamento.</p>
+
+        <h4>Escada</h4>
+        <p>Escolha o tipo em cartões visuais e a posição:</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Tipo</th><th>Como é</th></tr></thead>
+          <tbody>
+            <tr><td>Romana</td><td>Semicircular em alvenaria (leque), num dos extremos.</td></tr>
+            <tr><td>Lateral</td><td>Degraus retos ao longo de uma lateral.</td></tr>
+            <tr><td>Inox</td><td>Corrimão de aço inox com degraus.</td></tr>
+            <tr><td>Canto</td><td>Quarto de leque encaixado num canto.</td></tr>
+            <tr><td>Sem escada</td><td>Acesso apenas pelo deck.</td></tr>
+          </tbody>
+        </table></div>
+        <p>A largura vai de 0,80 m a 2,50 m e o número de degraus é calculado sozinho pela profundidade.</p>
+
+        <h4>Iluminação LED submersa</h4>
+        <p>Ligue o interruptor <span class="ui">Instalar refletores LED</span> e escolha o modelo (Branco 12/25 W, RGB 12/25 W ou RGB+Branco 50 W), a quantidade (o sistema sugere um número pelo tamanho da piscina), a cor (nos modelos RGB) e a posição (parede, fundo ou ambos). No 3D, os LEDs acendem de verdade — lindos no modo noturno.</p>
+
+        <h4>Hidromassagem / SPA</h4>
+        <p>Ao marcar <span class="ui">Hidromassagem</span>, abre um controle para posicionar os <strong>jatos parede por parede</strong> (esquerda, direita, rasa, funda), com um atalho <span class="ui">Um em cada canto</span>. Na prévia 2D e no 3D, os jatos aparecem exatamente onde você colocou — com bolhas e espuma girando na superfície, como numa banheira real.</p>
+
+        <h4>Outros itens</h4>
+        <ul class="clean">
+          <li><strong>Retornos de água</strong> (2 a 8) e <strong>bocas de aspiração</strong> (1 a 4) — o sistema sugere quantidades pelo volume.</li>
+          <li><strong>Banco de alvenaria</strong>, <strong>degraus de acesso</strong>, <strong>cobertura</strong> (tela, automática ou domo de vidro) e <strong>deck ao redor</strong>.</li>
+        </ul>
+
+        <h3>Etapa 4 — Revestimentos</h3>
+        <p>Escolha o acabamento de cada zona — <strong>fundo</strong>, <strong>paredes</strong> e, se houver, <strong>deck</strong> — clicando nas amostras. Passar o mouse mostra nome, fabricante e preço por m². A cor selecionada aparece na hora no 3D.</p>
+        <div class="note tip"><p>Piscina de cor única? Marque <span class="ui">Aplicar o mesmo material nas paredes e no fundo</span> e pronto.</p></div>
+
+        <h3>Etapa 5 — Revisão e cálculos</h3>
+        <p>A última etapa mostra o resumo completo e as <strong>métricas calculadas automaticamente</strong> — os números que sustentam o orçamento e a compra de material:</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Métrica</th><th>O que é</th></tr></thead>
+          <tbody>
+            <tr><td>Volume de água</td><td>Quantos m³ a piscina comporta.</td></tr>
+            <tr><td>Área do fundo / das paredes / total a revestir</td><td>Base para a quantidade de revestimento.</td></tr>
+            <tr><td>Perímetro da borda</td><td>Base para o cálculo da borda/coping.</td></tr>
+            <tr><td>Volume de escavação</td><td>Quanto de terra sai — base da escavação no orçamento.</td></tr>
+            <tr><td>Bomba e filtro recomendados</td><td>Sugestão de equipamento pelo volume.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Dali, quatro botões: <span class="ui">Salvar Configuração</span>, <span class="ui">Ver em 2D</span>, <span class="ui">Ver em 3D</span> e <span class="ui">Gerar Orçamento</span>. Ao salvar, uma barra de progresso aparece e o cartão do projeto passa a exibir o volume da piscina.</p>
+        <div class="note warn"><p>Reconfigurar a piscina depois recalcula todas as métricas. Se um <b>orçamento</b> já tinha sido gerado, gere-o de novo para refletir as mudanças.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 06 VISTA 2D ===== -->
+      <section id="vista-2d">
+        <div class="eyebrow"><span class="num">06</span> O fluxo de um projeto</div>
+        <h2>Vista 2D: a planta técnica</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Projeto <b>›</b> Ver 2D</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span></div>
+        <p>É o desenho técnico profissional da piscina, do jeito que vai para a obra. Mostra três vistas ao mesmo tempo:</p>
+        <ul class="clean">
+          <li><strong>Planta baixa</strong> (vista de cima) — com o contorno real do formato, o deck, os acessórios (escada, LEDs, retornos, aspiração) e as <strong>cotas</strong> (medidas).</li>
+          <li><strong>Corte A–A'</strong> — a piscina “de lado”, mostrando a rampa do fundo, o nível da água e as profundidades.</li>
+          <li><strong>Vista frontal</strong> — a fachada, com a borda e o nível da água.</li>
+        </ul>
+
+        <h3>Barra de ferramentas</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Ferramenta</th><th>O que faz</th></tr></thead>
+          <tbody>
+            <tr><td>🔍 Zoom + / −</td><td>Aproxima e afasta o desenho.</td></tr>
+            <tr><td>⊡ Ajustar à tela</td><td>Reenquadra tudo para caber na tela.</td></tr>
+            <tr><td>📐 Cotas</td><td>Liga/desliga as linhas de medida.</td></tr>
+            <tr><td>🎨 Tema</td><td>Alterna entre fundo branco (técnico) e azul (estilo “blueprint”).</td></tr>
+            <tr><td>📥 PNG</td><td>Baixa a planta como imagem.</td></tr>
+            <tr><td>📄 PDF</td><td>Gera um PDF com carimbo técnico (nome do projeto, cliente, data, projetista).</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note tip"><p>O PDF já vem com o <b>carimbo</b> preenchido — pronto para anexar em contrato ou enviar ao pedreiro.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 07 VISTA 3D ===== -->
+      <section id="vista-3d">
+        <div class="eyebrow"><span class="num">07</span> O fluxo de um projeto</div>
+        <h2>Vista 3D: a piscina que impressiona</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Projeto <b>›</b> Ver 3D</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span> <span class="view">· e o cliente, pelo link público</span></div>
+        <p class="lead">Esta é a ferramenta de venda mais poderosa do sistema: uma maquete 3D fotorrealista da piscina exatamente como você a configurou — água com transparência e reflexos de verdade, sol que se move, LEDs que acendem. O cliente “entra” na piscina antes de ela existir.</p>
+        <div class="note info"><p>Ao abrir, uma telinha “Preparando piscina…” carrega a cena. Depois é só arrastar para girar, usar dois dedos (ou a rolagem) para aproximar e o botão direito para deslocar.</p></div>
+
+        <h3>O painel de controles</h3>
+        <p>No canto, um painel (que abre e fecha) permite ajustar a apresentação:</p>
+        <div class="cards">
+          <div class="card"><h4>Câmeras</h4><p>Posições prontas: <span class="ui">Livre</span>, <span class="ui">Aérea</span>, <span class="ui">Beira</span>, <span class="ui">Mergulho</span> e <span class="ui">Fundo</span> — cada uma conta a piscina de um ângulo.</p></div>
+          <div class="card"><h4>Hora do dia</h4><p>Um controle deslizante move o sol do amanhecer ao pôr do sol. Há também o <span class="ui">Modo noturno</span>, que apaga o céu e acende os LEDs.</p></div>
+          <div class="card"><h4>Cor da água</h4><p>Presets <span class="ui">Cristalina</span>, <span class="ui">Tropical</span>, <span class="ui">Mineral</span> e <span class="ui">Noturna</span> — mudam a tonalidade e a transparência.</p></div>
+          <div class="card"><h4>Cenário do deck</h4><p>Troca o piso ao redor: <span class="ui">Cumaru</span> (madeira), <span class="ui">Concreto</span>, <span class="ui">Porcelana</span> ou <span class="ui">Pedra</span>.</p></div>
+        </div>
+        <ul class="clean">
+          <li><strong>Água visível:</strong> desmarque para “esvaziar” a piscina e mostrar o interior — paredes, fundo, escada e os LEDs no fundo.</li>
+          <li><strong>Deck, Vegetação e Refletores LED</strong> têm interruptores próprios.</li>
+          <li><strong>💧 Hidromassagem:</strong> liga jatos, bolhas e agitação da água ao mesmo tempo.</li>
+        </ul>
+
+        <h3>Compartilhar e capturar</h3>
+        <p>No próprio painel há atalhos: <span class="ui">📸 Capturar Tela</span> baixa uma foto em alta resolução da piscina (ótima para enviar ao cliente), <span class="ui">🔗 Copiar link</span> gera o link público e <span class="ui">📐 Vista 2D</span> alterna para a planta.</p>
+        <div class="note tip"><p>Na reunião de venda, deixe no <b>Modo noturno</b> com os LEDs coloridos ligados — é o momento em que o cliente decide.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 08 ORÇAMENTO ===== -->
+      <section id="orcamento">
+        <div class="eyebrow"><span class="num">08</span> O fluxo de um projeto</div>
+        <h2>Orçamento automático</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Projeto <b>›</b> aba Orçamento</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span> <span class="view">· Vendedor consulta</span></div>
+        <p>Com a piscina configurada, o orçamento sai pronto num clique. O sistema pega as medidas calculadas, aplica os preços cadastrados e monta a lista de itens.</p>
+
+        <h3>Gerar</h3>
+        <ol class="steps">
+          <li><b>Toque em <span class="ui">Gerar Orçamento</span></b> (na etapa 5 do configurador ou na aba Orçamento).</li>
+          <li><b>Confira a lista.</b><p>Cada linha traz quantidade, unidade, valor unitário e total: escavação, estrutura, revestimentos, mão de obra, deck, bomba e filtro, escadas, LEDs, hidromassagem — tudo somado no <strong>Total Geral</strong>.</p></li>
+          <li><b>Ajuste se precisar</b> (Admin e Projetista).<p>Dá para adicionar itens manuais, mudar quantidades, aplicar desconto (% ou R$) e escrever condições de pagamento.</p></li>
+          <li><b>Imprima em PDF</b> com <span class="ui">Imprimir</span>.<p>Abre uma versão limpa (logo, dados do cliente, itens e data) e chama a impressão do seu aparelho — vira PDF ou papel.</p></li>
+        </ol>
+        <div class="note info"><p>O orçamento <b>guarda os preços do momento</b> em que foi gerado. Se os preços base mudarem depois, orçamentos antigos <b>não</b> mudam sozinhos — para atualizar, gere de novo.</p></div>
+        <div class="note warn"><p>Mexeu na piscina depois de orçar? Use <span class="ui">Regenerar Orçamento</span> para os valores baterem com a nova configuração.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 09 COMPARTILHAR ===== -->
+      <section id="compartilhar">
+        <div class="eyebrow"><span class="num">09</span> O fluxo de um projeto</div>
+        <h2>Compartilhar o projeto com o cliente</h2>
+        <div class="access"><span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span> <span class="view">· revogar: Admin/Projetista</span></div>
+        <p>Você pode enviar ao cliente um link que abre a piscina em 3D <strong>sem precisar de senha</strong> — e sem expor nada interno.</p>
+        <ol class="steps">
+          <li><b>Na página do projeto, toque em <span class="ui">Compartilhar</span>.</b><p>O sistema cria um link exclusivo e o copia para você.</p></li>
+          <li><b>Cole o link no WhatsApp, e-mail ou onde preferir.</b><p>Aviso “Link copiado!” confirma.</p></li>
+        </ol>
+        <p>Ao abrir, o cliente vê a piscina em 3D em tela cheia, com os controles de câmera, cor da água e hora do dia, e pode até tirar uma foto. Ele <strong>não</strong> vê valores de orçamento, seus dados internos ou o menu do sistema.</p>
+        <div class="note danger"><p><b>Revogar o link.</b> Se precisar invalidar um link já enviado, use <span class="ui">Revogar</span>: um novo link é criado e o antigo <b>para de funcionar na hora</b>.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 10 MATERIAIS ===== -->
+      <section id="materiais">
+        <div class="eyebrow"><span class="num">10</span> Ferramentas de apoio</div>
+        <h2>Materiais: a biblioteca de revestimentos</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Materiais</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin edita</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span> <span class="view">· demais consultam</span></div>
+        <p>É o catálogo de pastilhas, cerâmicas e porcelanatos que aparecem no configurador e no 3D. Cada material tem foto, tipo, fabricante e preço por m².</p>
+
+        <h3>Navegar e filtrar</h3>
+        <p>Use a busca por nome/código e os filtros de tipo, cor, fabricante e faixa de preço. Passe o mouse num cartão para ver <span class="ui">Visualizar em 3D</span> — abre uma amostra girando com a textura aplicada.</p>
+
+        <h3>Cadastrar material (Administrador)</h3>
+        <ol class="steps">
+          <li><b>Toque em <span class="ui">Novo Material</span></b> e informe nome, tipo, fabricante, cor e preço por m².</li>
+          <li><b>Envie as imagens.</b><p>Uma miniatura e, para o 3D, a textura. Aceita JPG, PNG e WebP, até 5 MB cada.</p></li>
+          <li><b>Salve.</b><p>O material passa a estar disponível para todos os projetos.</p></li>
+        </ol>
+        <div class="note warn"><p>Um material só pode ser <b>excluído</b> se nenhum projeto o estiver usando. Trocar a textura de um material <b>não</b> altera projetos já feitos.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 11 CALCULADORAS ===== -->
+      <section id="calculadoras">
+        <div class="eyebrow"><span class="num">11</span> Ferramentas de apoio</div>
+        <h2>Calculadoras técnicas</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Config. &amp; Calc.</span> <span class="lbl">Acesso</span> <span class="perm todos">Todos</span></div>
+        <p>Duas calculadoras rápidas que partem do volume da piscina (já vem preenchido quando aberto a partir de um projeto).</p>
+        <div class="cards">
+          <div class="card"><h4>💧 Hidráulica</h4><p>Informa a vazão necessária, a bomba e o filtro recomendados, o volume de areia/vidro e o tempo de recirculação.</p></div>
+          <div class="card"><h4>🧪 Química</h4><p>Sugere a dosagem inicial para abrir a piscina: cloro, algicida, pH-Mais/Menos, clarificante e choque.</p></div>
+        </div>
+        <div class="note warn"><p>Os valores químicos são <b>estimativas</b>. Sempre faça o teste de pH e cloro antes de aplicar.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 12 OBRAS ===== -->
+      <section id="obras">
+        <div class="eyebrow"><span class="num">12</span> Da obra à manutenção</div>
+        <h2>Obras: acompanhar a construção</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Obras</span> <span class="lbl">Acesso</span> <span class="perm todos">Todos veem</span> <span class="view">· etapas: Admin/Projetista</span></div>
+        <p class="lead">Quando um projeto é <strong>Aprovado</strong>, a obra <strong>nasce sozinha</strong> — com seis etapas já criadas e um plano de materiais calculado a partir da piscina configurada. Você não precisa montar nada do zero.</p>
+
+        <h3>As seis etapas</h3>
+        <div class="flow">
+          <span class="st">Orçamento ✓</span><span class="ar">→</span>
+          <span class="st">Escavação</span><span class="ar">→</span>
+          <span class="st">Alvenaria / Fibra</span><span class="ar">→</span>
+          <span class="st">Hidráulica</span><span class="ar">→</span>
+          <span class="st">Acabamento</span><span class="ar">→</span>
+          <span class="st">Entrega</span>
+        </div>
+        <p>Cada etapa só começa depois que a anterior é concluída. Abrir uma obra (<span class="path">Obras <b>›</b> [a obra]</span>) mostra o andamento, as datas previstas e o plano de materiais de cada fase.</p>
+
+        <h3>O aviso inteligente de compra</h3>
+        <p>Este é o grande diferencial: ao <strong>iniciar uma etapa</strong>, o sistema já confere os materiais da <strong>próxima</strong> contra o seu estoque. Se algo vai faltar, ele gera um alerta de <strong>compra</strong> com a data-limite calculada (início previsto menos o prazo de entrega do fornecedor). Ou seja: você é avisado para comprar <em>antes</em> de a obra parar.</p>
+        <ul class="clean">
+          <li>Materiais que chegam entram no estoque; o que é usado na obra é baixado com rastreio.</li>
+          <li>Concluir a etapa de <strong>Entrega</strong> encerra a obra e marca o projeto como <strong>Concluído</strong> automaticamente.</li>
+        </ul>
+        <div class="note tip"><p>Fique de olho nos <a href="#alertas">Alertas</a> durante a obra — é por lá que os avisos de compra e de etapa atrasada chegam.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 13 ORDENS ===== -->
+      <section id="ordens">
+        <div class="eyebrow"><span class="num">13</span> Da obra à manutenção</div>
+        <h2>Ordens de Serviço: manutenção no campo</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Ordens de Serviço</span> <span class="lbl">Acesso</span> <span class="perm todos">Todos</span> <span class="perm tec">Técnico vê só as suas</span></div>
+        <p>Cada visita de manutenção é uma Ordem de Serviço (OS), numerada como <strong>OS-2026-00001</strong>. Ela segue um caminho simples:</p>
+        <div class="flow">
+          <span class="st">Agendada</span><span class="ar">→</span>
+          <span class="st">Em andamento</span><span class="ar">→</span>
+          <span class="st">Concluída</span>
+        </div>
+
+        <h3>O modo campo (para o técnico, no celular)</h3>
+        <p>A conclusão da OS foi feita para ser usada na <strong>beira da piscina, pelo celular</strong>, com botões grandes:</p>
+        <ol class="steps">
+          <li><b>Abra a OS do dia</b> e toque em <span class="ui">Iniciar</span>.</li>
+          <li><b>Percorra o checklist</b> marcando o que foi feito (alvos de toque grandes).</li>
+          <li><b>Registre as leituras</b> de pH, cloro e alcalinidade nos seletores +/−.</li>
+          <li><b>Anote os produtos aplicados.</b><p>Ao concluir, esses produtos <strong>baixam do estoque</strong> automaticamente.</p></li>
+          <li><b>Toque em <span class="ui">Concluir</span>.</b><p>Se a OS faz parte de um contrato, a <strong>próxima visita já é agendada sozinha</strong>.</p></li>
+        </ol>
+        <div class="note tip"><p>O técnico só enxerga as próprias ordens — a tela dele fica limpa e focada no serviço do dia.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 14 CONTRATOS ===== -->
+      <section id="contratos">
+        <div class="eyebrow"><span class="num">14</span> Da obra à manutenção</div>
+        <h2>Contratos de manutenção</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Contratos</span> <span class="lbl">Acesso</span> <span class="perm admin">Admin</span> <span class="perm proj">Projetista</span> <span class="perm vend">Vendedor</span></div>
+        <p>Para clientes que pagam manutenção recorrente. O contrato define de quantos em quantos dias há visita, o dia da semana preferido e o valor mensal — e o sistema cuida do resto.</p>
+        <ul class="clean">
+          <li><strong>Agendamento automático:</strong> cada visita concluída gera a próxima. Enquanto o contrato estiver ativo, o ciclo nunca para.</li>
+          <li><strong>Ajuste por estação:</strong> de novembro a março (calor, mais uso) as visitas ficam mais frequentes; de abril a outubro, mais espaçadas — automaticamente.</li>
+          <li><strong>Pausar ou encerrar</strong> o contrato interrompe a geração de novas visitas.</li>
+        </ul>
+        <div class="note info"><p>Criar um contrato é a forma de transformar uma venda pontual em receita recorrente — e o sistema garante que nenhuma visita seja esquecida.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 15 ESTOQUE ===== -->
+      <section id="estoque">
+        <div class="eyebrow"><span class="num">15</span> Da obra à manutenção</div>
+        <h2>Estoque de produtos</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Estoque</span> <span class="lbl">Acesso</span> <span class="perm todos">Todos veem</span> <span class="view">· entrada: Admin/Projetista</span></div>
+        <p>Controla químicos, materiais de obra, equipamentos e consumíveis. Cada produto tem um <strong>estoque mínimo</strong> e um <strong>prazo de reposição</strong> (quanto o fornecedor demora a entregar).</p>
+        <ul class="clean">
+          <li><strong>Barra de nível colorida:</strong> verde (tranquilo) → âmbar (atenção) → vermelho (abaixo do mínimo).</li>
+          <li><strong>Toda movimentação fica registrada</strong> com a origem: compra, obra, ordem de serviço, ajuste ou perda.</li>
+          <li><strong>Reposição automática:</strong> quando uma saída derruba o nível abaixo do mínimo, um alerta de compra é criado sozinho. A entrada que normaliza o nível <strong>fecha o alerta</strong> automaticamente.</li>
+        </ul>
+        <div class="note tip"><p>O estoque conversa com a obra e com as OS: material usado é baixado, material comprado dá entrada — sem digitar duas vezes.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 16 ALERTAS ===== -->
+      <section id="alertas">
+        <div class="eyebrow"><span class="num">16</span> Da obra à manutenção</div>
+        <h2>Central de Alertas</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Alertas</span> · sino 🔔 <span class="lbl">Acesso</span> <span class="perm todos">Todos</span></div>
+        <p>É onde o sistema chama a sua atenção para o que não pode passar batido. O sino no topo mostra quantos avisos não lidos existem (atualiza sozinho).</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Tipo de alerta</th><th>Quando aparece</th></tr></thead>
+          <tbody>
+            <tr><td>Estoque baixo</td><td>Um produto cruzou o estoque mínimo.</td></tr>
+            <tr><td>Comprar material</td><td>Uma etapa de obra vai precisar de material que não há em estoque.</td></tr>
+            <tr><td>OS atrasada</td><td>Uma ordem de serviço passou da data e não foi concluída.</td></tr>
+            <tr><td>Manutenção próxima</td><td>Uma visita de contrato está chegando.</td></tr>
+            <tr><td>Etapa atrasada</td><td>Uma etapa de obra estourou o prazo.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Cada alerta tem uma cor de gravidade (informação, atenção, crítico) e um link que leva direto à tela de origem. Todos os dias, de madrugada, o sistema varre a operação e atualiza os avisos — e nunca duplica um alerta já existente.</p>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 17 USUARIOS ===== -->
+      <section id="usuarios">
+        <div class="eyebrow"><span class="num">17</span> Administração</div>
+        <h2>Usuários</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Usuários</span> <span class="lbl">Acesso</span> <span class="perm admin">Somente Administrador</span></div>
+        <p>Onde o administrador cria e gerencia quem tem acesso ao sistema.</p>
+        <ol class="steps">
+          <li><b>Toque em <span class="ui">Novo Usuário</span></b> e preencha nome, apelido (o login, único) e, opcionalmente, e-mail.</li>
+          <li><b>Escolha o perfil:</b> Administrador, Projetista, Vendedor ou Técnico.</li>
+          <li><b>Defina a senha inicial</b> (o sistema pode gerar uma) e salve.</li>
+        </ol>
+        <ul class="clean">
+          <li><strong>Editar / desativar:</strong> dá para mudar dados, trocar o perfil e desativar o acesso. Usuários <strong>não são excluídos</strong> (para preservar o histórico) — desativar já impede o login.</li>
+          <li><strong>Redefinir senha:</strong> gera uma nova senha, mostrada uma única vez. Trocar a senha de alguém desconecta as sessões antigas dessa pessoa por segurança.</li>
+        </ul>
+        <div class="note info"><p>Todo usuário novo passa automaticamente pelo <a href="#ajuda">tour guiado</a> no primeiro acesso.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 18 CONFIG ===== -->
+      <section id="config">
+        <div class="eyebrow"><span class="num">18</span> Administração</div>
+        <h2>Config. &amp; Calc. — preços base</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Config. &amp; Calc.</span> <span class="lbl">Acesso</span> <span class="perm admin">Preços: Admin</span> <span class="perm todos">Calculadoras: todos</span></div>
+        <p>Além das <a href="#calculadoras">calculadoras</a>, é aqui que o administrador define os <strong>preços base</strong> que alimentam o orçamento automático: valor do m³ de escavação, do m² de estrutura e de mão de obra, dos equipamentos, das escadas, dos LEDs e assim por diante.</p>
+        <ul class="clean">
+          <li>Altere um valor e o <strong>próximo</strong> orçamento gerado já usa o novo preço.</li>
+          <li>Orçamentos <strong>já feitos não mudam</strong> — cada um guarda os preços da época.</li>
+          <li>Os preços são globais (valem para toda a empresa, não por projeto).</li>
+        </ul>
+        <div class="note warn"><p>Mantenha os preços atualizados: é o que garante que os orçamentos saiam corretos sem cálculo manual.</p></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 19 AUDITORIA ===== -->
+      <section id="auditoria">
+        <div class="eyebrow"><span class="num">19</span> Administração</div>
+        <h2>Auditoria</h2>
+        <div class="access"><span class="lbl">Onde</span> <span class="path">Menu <b>›</b> Auditoria</span> <span class="lbl">Acesso</span> <span class="perm admin">Somente Administrador</span></div>
+        <p>O registro de tudo o que muda no sistema — quem fez, o quê, quando e de qual aparelho. Serve para conferência e segurança.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Coluna</th><th>Mostra</th></tr></thead>
+          <tbody>
+            <tr><td>Usuário</td><td>Quem realizou a ação.</td></tr>
+            <tr><td>Ação</td><td>O que foi feito (criar, editar, excluir) e onde.</td></tr>
+            <tr><td>Situação</td><td>Verde (ok), âmbar (aviso) ou vermelho (erro).</td></tr>
+            <tr><td>IP / Data e hora</td><td>De onde e quando.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Você pode buscar por usuário ou ação. Os registros são <strong>imutáveis</strong> — ninguém, nem o administrador, apaga a auditoria.</p>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 20 AJUDA ===== -->
+      <section id="ajuda">
+        <div class="eyebrow"><span class="num">20</span> Referência</div>
+        <h2>Ajuda dentro do sistema (tours guiados)</h2>
+        <div class="access"><span class="lbl">Acesso</span> <span class="perm todos">Todos</span></div>
+        <p>Você nunca fica sem apoio: o próprio sistema ensina enquanto você usa, em três camadas.</p>
+        <div class="cards">
+          <div class="card"><h4>1 · Boas-vindas</h4><p>No primeiro login, um tour percorre o menu contando a história do negócio — do cliente até os alertas. É ajustado ao seu perfil.</p></div>
+          <div class="card"><h4>2 · Guia da tela</h4><p>Na primeira vez em cada tela, um mini-tour destaca os botões principais e termina explicando <strong>como aquela tela se conecta</strong> às outras.</p></div>
+          <div class="card"><h4>3 · Botão “?”</h4><p>Um botão flutuante no canto permite <strong>rever</strong> o guia da tela atual ou o tour de boas-vindas a qualquer momento.</p></div>
+        </div>
+        <p>Pode pular a qualquer momento (o sistema não insiste). Seu progresso fica salvo na sua conta — se trocar de celular, continua de onde parou.</p>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 21 PERMISSOES ===== -->
+      <section id="permissoes">
+        <div class="eyebrow"><span class="num">21</span> Referência</div>
+        <h2>Quem pode o quê</h2>
+        <p>Resumo do que cada perfil pode fazer. <span class="yes">✔</span> pode &nbsp;·&nbsp; <span class="view">consultar</span> só vê &nbsp;·&nbsp; <span class="no">—</span> sem acesso.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Ação</th><th>Admin</th><th>Projetista</th><th>Vendedor</th><th>Técnico</th></tr></thead>
+          <tbody>
+            <tr><td>Ver o painel</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+            <tr><td>Cadastrar/editar clientes</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td></tr>
+            <tr><td>Criar projetos</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td></tr>
+            <tr><td>Editar projetos</td><td class="yes">✔</td><td class="yes">✔</td><td class="view">consulta</td><td class="no">—</td></tr>
+            <tr><td>Excluir projetos</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Configurar a piscina</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Ver 2D e 3D</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td></tr>
+            <tr><td>Gerar orçamento</td><td class="yes">✔</td><td class="yes">✔</td><td class="view">consulta</td><td class="no">—</td></tr>
+            <tr><td>Editar orçamento</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Cadastrar materiais</td><td class="yes">✔</td><td class="view">consulta</td><td class="view">consulta</td><td class="no">—</td></tr>
+            <tr><td>Compartilhar projeto</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td></tr>
+            <tr><td>Revogar link</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Gerenciar obras/etapas</td><td class="yes">✔</td><td class="yes">✔</td><td class="view">consulta</td><td class="no">—</td></tr>
+            <tr><td>Ordens de Serviço</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="view">só as suas</td></tr>
+            <tr><td>Contratos</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td></tr>
+            <tr><td>Estoque (dar entrada)</td><td class="yes">✔</td><td class="yes">✔</td><td class="view">consulta</td><td class="view">consulta</td></tr>
+            <tr><td>Gerenciar usuários</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Definir preços base</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Ver auditoria</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 22 GLOSSARIO ===== -->
+      <section id="glossario">
+        <div class="eyebrow"><span class="num">22</span> Referência</div>
+        <h2>Glossário rápido</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Termo</th><th>O que significa aqui</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Apelido</strong></td><td>Nome curto de login (não é o e-mail).</td></tr>
+            <tr><td><strong>Perfil</strong></td><td>O tipo de acesso: Administrador, Projetista, Vendedor ou Técnico.</td></tr>
+            <tr><td><strong>Situação / status</strong></td><td>O momento do projeto: Orçamento, Aprovado, Em obra, Concluído, Cancelado.</td></tr>
+            <tr><td><strong>Configurador</strong></td><td>A ferramenta de 5 etapas onde a piscina é desenhada.</td></tr>
+            <tr><td><strong>Métricas</strong></td><td>Números calculados pelo sistema (volume, áreas, escavação).</td></tr>
+            <tr><td><strong>Coping / borda</strong></td><td>O acabamento de pedra no topo da parede da piscina.</td></tr>
+            <tr><td><strong>Overflow / rim-flow</strong></td><td>Borda infinita, onde a água transborda por uma calha.</td></tr>
+            <tr><td><strong>Skimmer</strong></td><td>A “boca” que puxa a água da superfície para o filtro.</td></tr>
+            <tr><td><strong>Retorno</strong></td><td>Onde a água tratada volta para a piscina.</td></tr>
+            <tr><td><strong>OS</strong></td><td>Ordem de Serviço — uma visita de manutenção.</td></tr>
+            <tr><td><strong>Link público</strong></td><td>Endereço que abre a piscina em 3D sem senha, para o cliente.</td></tr>
+            <tr><td><strong>Lead time</strong></td><td>Prazo que o fornecedor leva para entregar um material.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <hr class="div">
+
+      <!-- ===== 23 PROBLEMAS ===== -->
+      <section id="problemas">
+        <div class="eyebrow"><span class="num">23</span> Referência</div>
+        <h2>Se algo der errado</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Situação</th><th>O que fazer</th></tr></thead>
+          <tbody>
+            <tr><td>“Apelido ou senha incorretos”</td><td>Confira o apelido (minúsculas) e use o olho 👁 para ver a senha. Persistindo, peça ao administrador para redefinir.</td></tr>
+            <tr><td>“Muitas tentativas, aguarde”</td><td>A conta se protegeu após 5 erros. Espere ~15 minutos ou peça reset ao administrador.</td></tr>
+            <tr><td>O 3D não abre ou trava</td><td>Aguarde a barra “Preparando piscina”. Em aparelhos fracos, desligue <span class="ui">✨ Pós-efeitos</span> e <span class="ui">🎞 Desfoque</span> no painel.</td></tr>
+            <tr><td>Botão “Configurar” não aparece</td><td>Apenas Admin e Projetista configuram a piscina. Vendedores apresentam, mas não editam a parte técnica.</td></tr>
+            <tr><td>Não consigo excluir um cliente</td><td>Ele tem projetos vinculados. Cancele/arquive os projetos ou apenas mantenha o cadastro.</td></tr>
+            <tr><td>O orçamento está com valores antigos</td><td>Use <span class="ui">Regenerar Orçamento</span> — ele recalcula com a configuração e os preços atuais.</td></tr>
+            <tr><td>Não vejo Usuários / Preços / Auditoria</td><td>São áreas exclusivas do Administrador.</td></tr>
+            <tr><td>O cliente diz que o link não abre</td><td>Verifique se o link não foi <span class="ui">Revogado</span>. Se foi, gere e envie um novo.</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="footer">
+          <p><strong>JurandirPiscinas · Manual do Usuário</strong> — Edição 2026. Este guia acompanha o sistema; ao surgirem novas funções, ele é atualizado. Para dúvidas não cobertas aqui, procure o administrador do sistema na sua empresa.</p>
+        </div>
+      </section>
+
+    </div><!-- /wrap -->
+  </main>
+</div><!-- /shell -->
+
+<script>
+(function () {
+  // ---- mobile TOC ----
+  var toc = document.getElementById('toc');
+  var scrim = document.getElementById('scrim');
+  var btn = document.getElementById('menuBtn');
+  function openToc(){ toc.classList.add('open'); scrim.classList.add('on'); }
+  function closeToc(){ toc.classList.remove('open'); scrim.classList.remove('on'); }
+  if (btn) btn.addEventListener('click', openToc);
+  if (scrim) scrim.addEventListener('click', closeToc);
+  toc.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeToc(); });
+
+  // ---- reading progress ----
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---- scroll spy ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tocnav a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        links.forEach(function (l) { l.classList.remove('active'); });
+        var act = map[en.target.id];
+        if (act) { act.classList.add('active'); act.scrollIntoView({ block: 'nearest' }); }
+      }
+    });
+  }, { rootMargin: '-10% 0px -75% 0px', threshold: 0 });
+  sections.forEach(function (s) { spy.observe(s); });
+
+  // ---- hero water canvas ----
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('waves');
+  if (cv && !reduce) {
+    var ctx = cv.getContext('2d'), W, H, t = 0, raf;
+    function size(){ var r = cv.getBoundingClientRect(); W = cv.width = r.width * devicePixelRatio; H = cv.height = r.height * devicePixelRatio; }
+    size(); window.addEventListener('resize', size);
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.lineWidth = 1.2 * devicePixelRatio;
+      for (var i = 0; i < 5; i++){
+        ctx.beginPath();
+        var amp = (10 + i*7) * devicePixelRatio;
+        var y0 = H * (0.35 + i*0.14);
+        ctx.strokeStyle = 'rgba(150,225,230,' + (0.10 - i*0.014) + ')';
+        for (var x = 0; x <= W; x += 8*devicePixelRatio){
+          var y = y0 + Math.sin(x*0.006/devicePixelRatio + t + i) * amp + Math.sin(x*0.013/devicePixelRatio - t*0.7) * amp*0.4;
+          x === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      t += 0.012; raf = requestAnimationFrame(draw);
+    }
+    draw();
+  }
+})();
+</script>
+</body>
+</html>
